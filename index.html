@@ -6,7 +6,7 @@
 <title>Montvern</title>
 <meta name="claude:search" content="Loja online da marca de roupas Montvern, com camisetas e moletons ilustrados. A pessoa navega pela coleção, abre a página de cada peça com galeria de fotos, escolhe o tamanho, monta o carrinho e finaliza o pedido pelo WhatsApp. Visual minimalista em preto e branco, fotografia grande e títulos em caixa alta, como a loja de uma marca de moda.">
 <meta name="description" content="Montvern: camisetas e moletons com estampas ilustradas.">
-<link rel="icon" href="fotos/logo.png">
+<link rel="icon" href="logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
@@ -170,7 +170,7 @@ details p,details ul{color:#444;margin:12px 0 0}
     <a href="#novidades">Novidades</a><a href="#loja">Loja</a><a href="#vestuario">Vestuário</a><a href="#sobre">Sobre</a>
    </nav>
    <button class="burger" id="burger" aria-label="Abrir menu" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M3 7h18M3 12h18M3 17h18"/></svg></button>
-   <a class="logo" href="#inicio" aria-label="Montvern, página inicial"><img src="fotos/logo.png" alt="Montvern" width="79" height="44"></a>
+   <a class="logo" href="#inicio" aria-label="Montvern, página inicial"><img src="logo.png" alt="Montvern" width="79" height="44"></a>
    <div class="icons">
     <button id="bSearch" aria-label="Buscar"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg></button>
     <button id="bAcc" aria-label="Conta"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></button>
@@ -200,7 +200,7 @@ details p,details ul{color:#444;margin:12px 0 0}
 <footer class="band pad">
  <div class="wrap">
   <div class="fgrid">
-   <div><img src="fotos/logo.png" alt="Montvern" style="height:52px;width:auto;margin-bottom:14px"><p style="color:#444;max-width:32ch;margin:0">Camisetas e moletons com estampas ilustradas à mão.</p></div>
+   <div><img src="logo.png" alt="Montvern" style="height:52px;width:auto;margin-bottom:14px"><p style="color:#444;max-width:32ch;margin:0">Camisetas e moletons com estampas ilustradas à mão.</p></div>
    <div><h4>Ajuda</h4><ul><li><a href="#faq">Perguntas frequentes</a></li><li><a href="#envio">Envio</a></li><li><a href="#trocas">Trocas e devoluções</a></li></ul></div>
    <div><h4>Montvern</h4><ul><li><a href="#sobre">Sobre</a></li><li><a href="#privacidade">Privacidade</a></li><li><a href="#loja">Loja</a></li></ul></div>
    <div><h4>Redes sociais</h4><ul id="social"></ul></div>
@@ -269,7 +269,7 @@ const TEXTOS = {
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const brl = v => v.toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
-const foto = (p,n) => `fotos/${p.id}/${p.id}-${String(n).padStart(2,"0")}.jpg`;
+const foto = (p,n) => `${p.id}-${String(n).padStart(2,"0")}.jpg`;
 const preco = p => p.preco == null ? `<span class="pend">Preço a definir</span>` : brl(p.preco);
 const byId = id => PRODUTOS.find(p => p.id === id);
 const wa = txt => LOJA.whatsapp ? `https://wa.me/${LOJA.whatsapp}?text=${encodeURIComponent(txt)}` : "";
@@ -283,14 +283,14 @@ const card = p => `<a class="card" href="#produto-${p.id}">
  <div class="ph">${p === PRODUTOS[0] ? `<span class="tag">Novo</span>` : ""}<img src="${foto(p,p.capa[0])}" alt="${esc(p.nome)}" loading="lazy"><img src="${foto(p,p.capa[1])}" alt="" loading="lazy"></div>
  <h3>${esc(p.nome)}</h3><p>${preco(p)}</p></a>`;
 const catBlock = (c, img) => `<a class="cat" href="#loja-${c.toLowerCase()}"><img src="${img}" alt="${c}" loading="lazy"><div><h3>${c}</h3><span>Ver ${c.toLowerCase()}</span></div></a>`;
-const cats = `<div class="cats">${catBlock("Camisetas","fotos/camiseta-monaco/camiseta-monaco-02.jpg")}${catBlock("Moletons","fotos/moletom-mont-vern/moletom-mont-vern-06.jpg")}</div>`;
+const cats = `<div class="cats">${catBlock("Camisetas","camiseta-monaco-02.jpg")}${catBlock("Moletons","moletom-mont-vern-06.jpg")}</div>`;
 
 const views = {
  inicio: () => `
   <section class="hero">
-   <img src="fotos/ambientacao/ambientacao-01.jpg" alt="Pôr do sol com lua sobre as árvores">
-   <img src="fotos/moletom-mont-vern/moletom-mont-vern-10.jpg" alt="Moletom Mont Vern à beira do lago">
-   <img src="fotos/camiseta-champagne/camiseta-champagne-09.jpg" alt="Camiseta Champagne vista de costas">
+   <img src="ambientacao-01.jpg" alt="Pôr do sol com lua sobre as árvores">
+   <img src="moletom-mont-vern-10.jpg" alt="Moletom Mont Vern à beira do lago">
+   <img src="camiseta-champagne-09.jpg" alt="Camiseta Champagne vista de costas">
    <div class="copy pad"><div class="up">${esc(LOJA.colecao)}</div><h1>Montvern</h1><a class="btn light" href="#loja">Comprar agora</a></div>
   </section>
   <section class="band pad"><div class="wrap">
@@ -299,7 +299,7 @@ const views = {
   </div></section>
   <section class="pad" style="padding-bottom:clamp(40px,6vw,96px)"><div class="wrap">${cats}</div></section>
   <section class="band pad" style="background:var(--soft)"><div class="wrap story">
-   <img src="fotos/moletom-mont-vern/moletom-mont-vern-03.jpg" alt="Detalhe da arte com troféu nas costas do moletom" loading="lazy">
+   <img src="moletom-mont-vern-03.jpg" alt="Detalhe da arte com troféu nas costas do moletom" loading="lazy">
    <div><div class="up" style="color:var(--green);margin-bottom:12px">Sobre a marca</div><h2>Feita para ser vista de costas</h2>${TEXTOS.sobre}<p><a class="btn line" href="#sobre">Conheça a Montvern</a></p></div>
   </div></section>`,
  loja: cat => {
