@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Montvern</title>
+<meta name="claude:search" content="Loja online da marca de roupas Montvern, com camisetas e moletons ilustrados. A pessoa navega pela coleção, abre a página de cada peça com galeria de fotos, escolhe o tamanho, monta o carrinho e finaliza o pedido pelo WhatsApp. Visual minimalista em preto e branco, fotografia grande e títulos em caixa alta, como a loja de uma marca de moda.">
+<meta name="description" content="Montvern: camisetas e moletons com estampas ilustradas.">
+<link rel="icon" href="fotos/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#fff;--ink:#111;--mute:#6b6b6b;--line:#e6e6e6;--soft:#f4f4f2;--green:#1f5e3b;--navy:#1b2a4a}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+h1,h2,h3{margin:0;line-height:1.05;font-weight:700;text-transform:uppercase;letter-spacing:.04em}
+.pad{padding-left:max(4vw,16px);padding-right:max(4vw,16px)}
+.band{padding-block:clamp(40px,6vw,96px)}
+.wrap{max-width:1440px;margin:0 auto}
+.up{text-transform:uppercase;letter-spacing:.08em;font-size:13px;font-weight:500}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 28px;border:1px solid var(--ink);background:var(--ink);color:#fff;text-transform:uppercase;letter-spacing:.1em;font-size:13px;font-weight:700;white-space:nowrap}
+.btn.light{background:#fff;color:var(--ink);border-color:#fff}
+.btn.line{background:none;color:var(--ink)}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+
+/* Cabeçalho */
+header{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--line)}
+.bar{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;min-height:68px;gap:12px}
+.menu{display:flex;gap:26px}
+.menu a{font-size:13px;text-transform:uppercase;letter-spacing:.1em;font-weight:500;padding:12px 0}
+.menu a:hover,.menu a[aria-current=page]{text-decoration:underline;text-underline-offset:6px}
+.logo img{height:44px;width:auto}
+.icons{display:flex;justify-content:flex-end;gap:4px}
+.icons button,.burger{background:none;border:0;width:44px;height:44px;display:grid;place-items:center;position:relative}
+.icons svg,.burger svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.6}
+.count{position:absolute;top:6px;right:4px;background:var(--ink);color:#fff;font-size:11px;min-width:18px;height:18px;border-radius:9px;display:grid;place-items:center;padding:0 4px}
+.count:empty{display:none}
+.burger{display:none}
+@media(max-width:860px){.menu{display:none}.burger{display:grid}.bar{grid-template-columns:auto 1fr auto}.logo{justify-self:center}.logo img{height:38px}}
+.mob{display:none;border-top:1px solid var(--line);padding-block:8px}
+.mob.open{display:grid}
+.mob a{padding:14px 0;text-transform:uppercase;letter-spacing:.1em;font-size:14px;border-bottom:1px solid var(--line)}
+
+/* Capa */
+.hero{position:relative;height:calc(100svh - 69px);min-height:520px;max-height:900px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:#000}
+.hero img{width:100%;height:100%;object-fit:cover}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 45%,#0009)}
+.hero .copy{position:absolute;z-index:1;left:0;right:0;bottom:clamp(28px,6vw,72px);text-align:center;color:#fff}
+.hero h1{font-size:clamp(34px,6vw,76px);margin:10px 0 24px}
+@media(max-width:700px){.hero{grid-template-columns:1fr}.hero img:not(:first-child){display:none}}
+
+/* Grade de produtos */
+.head{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:28px}
+.head h2{font-size:clamp(26px,3.4vw,40px)}
+.head a{font-size:13px;text-transform:uppercase;letter-spacing:.1em;text-decoration:underline;text-underline-offset:5px}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(12px,1.6vw,24px) clamp(10px,1.4vw,20px)}
+@media(max-width:1000px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.card .ph{position:relative;aspect-ratio:2/3;background:var(--soft);overflow:hidden}
+.card .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .35s}
+.card .ph img+img{opacity:0}
+@media(hover:hover){.card:hover .ph img+img{opacity:1}}
+.card h3{font-size:14px;font-weight:500;letter-spacing:.06em;margin-top:12px}
+.card p{margin:4px 0 0;color:var(--mute);font-size:14px}
+.tag{position:absolute;z-index:1;top:10px;left:10px;background:#fff;font-size:11px;text-transform:uppercase;letter-spacing:.08em;padding:4px 8px}
+.filters{display:flex;gap:8px;flex-wrap:wrap}
+.filters button{min-height:44px;padding:0 18px;border:1px solid var(--line);background:#fff;text-transform:uppercase;letter-spacing:.08em;font-size:12px}
+.filters button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+
+/* Blocos de categoria */
+.cats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(10px,1.4vw,20px)}
+@media(max-width:700px){.cats{grid-template-columns:1fr}}
+.cat{position:relative;aspect-ratio:4/5;overflow:hidden;background:#000;color:#fff}
+.cat img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.cat:hover img{transform:scale(1.03)}
+.cat::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 55%,#0008)}
+.cat div{position:absolute;z-index:1;left:24px;bottom:24px}
+.cat h3{font-size:clamp(24px,3vw,38px);margin-bottom:12px}
+.cat span{font-size:13px;text-transform:uppercase;letter-spacing:.1em;text-decoration:underline;text-underline-offset:5px}
+
+/* Faixa institucional */
+.story{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,80px);align-items:center}
+.story img{aspect-ratio:4/5;object-fit:cover;width:100%}
+.story h2{font-size:clamp(28px,3.6vw,44px);margin-bottom:20px}
+.story p{max-width:52ch;color:#333}
+@media(max-width:800px){.story{grid-template-columns:1fr}}
+
+/* Newsletter */
+.news{background:var(--ink);color:#fff;text-align:center}
+.news h2{font-size:clamp(24px,3vw,34px);margin-bottom:10px}
+.news form{display:flex;max-width:520px;margin:24px auto 0;border-bottom:1px solid #fff}
+.news input{flex:1;min-height:48px;background:none;border:0;color:#fff;font:16px Archivo,sans-serif;padding:0 4px}
+.news input::placeholder{color:#bbb}
+.news button{background:none;border:0;color:#fff;text-transform:uppercase;letter-spacing:.1em;font-size:13px;font-weight:700;padding:0 8px;min-height:48px}
+.news .msg{min-height:24px;margin-top:12px;font-size:14px;color:#ddd}
+
+/* Rodapé */
+footer{border-top:1px solid var(--line)}
+.fgrid{display:grid;grid-template-columns:1.4fr repeat(3,minmax(0,1fr));gap:32px}
+@media(max-width:800px){.fgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+footer h4{margin:0 0 14px;font-size:13px;text-transform:uppercase;letter-spacing:.1em}
+footer ul{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+footer li a{display:inline-block;padding:6px 0;color:#444;font-size:15px}
+footer li a:hover{color:var(--ink);text-decoration:underline}
+.legal{border-top:1px solid var(--line);margin-top:40px;padding-top:20px;font-size:13px;color:var(--mute);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+
+/* Página de produto */
+.pdp{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:start}
+@media(max-width:860px){.pdp{grid-template-columns:1fr}}
+.gal{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.gal img{width:100%;aspect-ratio:2/3;object-fit:cover;background:var(--soft)}
+@media(max-width:860px){.gal{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:6px;margin-inline:calc(-1*max(4vw,16px))}.gal img{flex:0 0 86%;scroll-snap-align:center}}
+.info{position:sticky;top:96px;display:grid;gap:20px}
+@media(max-width:860px){.info{position:static}}
+.info h1{font-size:clamp(24px,2.6vw,32px)}
+.price{font-size:20px}
+.pend{display:inline-block;font-size:12px;text-transform:uppercase;letter-spacing:.08em;background:#fff4d6;color:#6b4e00;padding:3px 8px}
+.sizes{display:grid;grid-template-columns:repeat(auto-fill,minmax(58px,1fr));gap:8px}
+.sizes button{min-height:48px;border:1px solid var(--line);background:#fff;font-weight:500}
+.sizes button[aria-pressed=true]{border-color:var(--ink);background:var(--ink);color:#fff}
+details{border-top:1px solid var(--line);padding:14px 0}
+details:last-of-type{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;text-transform:uppercase;letter-spacing:.08em;font-size:13px;font-weight:500;min-height:24px}
+details p,details ul{color:#444;margin:12px 0 0}
+.crumbs{font-size:13px;color:var(--mute);margin-bottom:20px}
+.crumbs a{text-decoration:underline}
+
+/* Páginas de texto */
+.page{max-width:760px;margin:0 auto}
+.page h1{font-size:clamp(28px,3.6vw,44px);margin-bottom:24px}
+.page h2{font-size:16px;margin:32px 0 10px}
+.page p{color:#333}
+
+/* Gavetas (carrinho, busca, conta) */
+.shade{position:fixed;inset:0;background:#0006;z-index:40;opacity:0;pointer-events:none;transition:opacity .25s}
+.shade.on{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(440px,100%);background:#fff;z-index:50;transform:translateX(100%);transition:transform .3s;display:flex;flex-direction:column}
+.drawer.on{transform:none}
+.drawer .top{display:flex;justify-content:space-between;align-items:center;padding:18px 20px;border-bottom:1px solid var(--line)}
+.drawer .top h2{font-size:15px}
+.x{background:none;border:0;width:44px;height:44px;font-size:26px;line-height:1}
+.body{flex:1;overflow:auto;padding:20px}
+.foot{padding:20px;border-top:1px solid var(--line);display:grid;gap:12px}
+.line{display:grid;grid-template-columns:80px minmax(0,1fr);gap:14px;padding-bottom:16px;margin-bottom:16px;border-bottom:1px solid var(--line)}
+.line img{aspect-ratio:2/3;object-fit:cover}
+.line h3{font-size:13px}
+.line p{margin:4px 0;font-size:14px;color:var(--mute)}
+.qty{display:flex;align-items:center;gap:6px;margin-top:6px}
+.qty button{width:36px;height:36px;border:1px solid var(--line);background:#fff}
+.qty .rm{width:auto;border:0;text-decoration:underline;font-size:13px;margin-left:auto;color:var(--mute)}
+.search{position:fixed;top:0;left:0;right:0;background:#fff;z-index:50;transform:translateY(-100%);transition:transform .3s;max-height:90vh;overflow:auto}
+.search.on{transform:none}
+.search input{width:100%;font:22px Archivo,sans-serif;border:0;border-bottom:1px solid var(--ink);padding:12px 0;outline:0}
+.empty{color:var(--mute)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,120px);background:var(--ink);color:#fff;padding:14px 22px;z-index:60;transition:transform .3s,visibility .3s;font-size:14px;visibility:hidden}
+.toast.on{transform:translate(-50%,0);visibility:visible}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="wrap pad">
+  <div class="bar">
+   <nav class="menu" aria-label="Menu principal">
+    <a href="#novidades">Novidades</a><a href="#loja">Loja</a><a href="#vestuario">Vestuário</a><a href="#sobre">Sobre</a>
+   </nav>
+   <button class="burger" id="burger" aria-label="Abrir menu" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M3 7h18M3 12h18M3 17h18"/></svg></button>
+   <a class="logo" href="#inicio" aria-label="Montvern, página inicial"><img src="fotos/logo.png" alt="Montvern" width="79" height="44"></a>
+   <div class="icons">
+    <button id="bSearch" aria-label="Buscar"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg></button>
+    <button id="bAcc" aria-label="Conta"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></button>
+    <button id="bCart" aria-label="Carrinho"><svg viewBox="0 0 24 24"><path d="M5 8h14l-1 13H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span class="count" id="count"></span></button>
+   </div>
+  </div>
+  <nav class="mob" id="mob" aria-label="Menu celular">
+   <a href="#novidades">Novidades</a><a href="#loja">Loja</a><a href="#vestuario">Vestuário</a><a href="#sobre">Sobre</a>
+  </nav>
+ </div>
+</header>
+
+<main id="app"></main>
+
+<section class="news band pad">
+ <div class="wrap">
+  <h2>Receba as novidades</h2>
+  <p>Lançamentos e reposições da Montvern antes de todo mundo.</p>
+  <form id="news">
+   <input id="newsEmail" type="email" required placeholder="Seu e-mail" aria-label="Seu e-mail" autocomplete="email">
+   <button type="submit">Inscrever</button>
+  </form>
+  <div class="msg" id="newsMsg" role="status"></div>
+ </div>
+</section>
+
+<footer class="band pad">
+ <div class="wrap">
+  <div class="fgrid">
+   <div><img src="fotos/logo.png" alt="Montvern" style="height:52px;width:auto;margin-bottom:14px"><p style="color:#444;max-width:32ch;margin:0">Camisetas e moletons com estampas ilustradas à mão.</p></div>
+   <div><h4>Ajuda</h4><ul><li><a href="#faq">Perguntas frequentes</a></li><li><a href="#envio">Envio</a></li><li><a href="#trocas">Trocas e devoluções</a></li></ul></div>
+   <div><h4>Montvern</h4><ul><li><a href="#sobre">Sobre</a></li><li><a href="#privacidade">Privacidade</a></li><li><a href="#loja">Loja</a></li></ul></div>
+   <div><h4>Redes sociais</h4><ul id="social"></ul></div>
+  </div>
+  <div class="legal"><span>© <span id="year"></span> Montvern. Todos os direitos reservados.</span><span>montvern.com.br</span></div>
+ </div>
+</footer>
+
+<div class="shade" id="shade"></div>
+
+<aside class="drawer" id="cart" aria-label="Carrinho" aria-hidden="true">
+ <div class="top"><h2>Carrinho</h2><button class="x" data-close aria-label="Fechar">×</button></div>
+ <div class="body" id="cartBody"></div>
+ <div class="foot" id="cartFoot"></div>
+</aside>
+
+<aside class="drawer" id="acc" aria-label="Conta" aria-hidden="true">
+ <div class="top"><h2>Conta</h2><button class="x" data-close aria-label="Fechar">×</button></div>
+ <div class="body">
+  <p>Ainda não temos cadastro no site: seu pedido é confirmado e acompanhado pelo WhatsApp, com código de rastreio.</p>
+  <p><a class="btn" id="accWa" target="_blank" rel="noopener">Falar no WhatsApp</a></p>
+ </div>
+</aside>
+
+<div class="search pad" id="search" aria-hidden="true">
+ <div class="wrap" style="padding-block:20px 32px">
+  <div style="display:flex;gap:12px;align-items:center"><input id="q" type="search" placeholder="Buscar produtos" aria-label="Buscar produtos" autocomplete="off"><button class="x" data-close aria-label="Fechar busca">×</button></div>
+  <div class="grid" id="results" style="margin-top:24px"></div>
+ </div>
+</div>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+/* =================== EDITE AQUI =================== */
+const LOJA = {
+ whatsapp: "5543988665218",                 // seu número com DDI e DDD, só dígitos. Ex.: "5511987654321"
+ instagram: "montvern",                // seu @ sem o símbolo. Ex.: "montvern"
+ newsletter: "",               // opcional: endereço de um formulário (ex.: Formspree) para guardar e-mails
+ colecao: "Essential Collection"   // nome da coleção mostrado na capa
+};
+// preco: em reais (ex.: 129.9). null = "Preço a definir".
+// tamanhos: os tamanhos à venda. tecido: composição. Tudo PENDENTE até você confirmar.
+const PRODUTOS = [
+ {id:"camiseta-champagne", nome:"Camiseta Champagne", cat:"Camisetas", preco:149.99, tamanhos:["P","M","G"], tecido:"100% algodão",
+  desc:"Camiseta branca com estampa grande em aquarela nas costas: três garrafas de champagne estourando.", fotos:10, capa:[5,1]},
+ {id:"camiseta-monaco", nome:"Camiseta Mônaco", cat:"Camisetas", preco:149.99, tamanhos:["P","M","G"], tecido:"100% algodão",
+  desc:"Camiseta branca com ilustração colorida do circuito de Mônaco nas costas.", fotos:4, capa:[1,2]},
+ {id:"moletom-mont-vern", nome:"Moletom Mont Vern Drive Team", cat:"Moletons", preco:249.99, tamanhos:["P","M","G"], tecido:"Mescla de algodão",
+  desc:"Moletom off-white com capuz, brasão verde bordado no peito e arte com troféu nas costas.", fotos:12, capa:[5,3]},
+ {id:"camiseta-yacht-club", nome:"Camiseta Yacht Club Saint-Tropez", cat:"Camisetas", preco:149.99, tamanhos:["P","M","G"], tecido:"100% algodão",
+  desc:"Camiseta azul-marinho com estampa clara do Yacht Club Saint-Tropez nas costas.", fotos:2, capa:[2,1]},
+ {id:"camiseta-branca", nome:"Camiseta Branca Montvern", cat:"Camisetas", preco:149.99, tamanhos:["P","M","G"], tecido:"100% algodão",
+  desc:"Camiseta branca essencial com a assinatura Montvern bordada no peito.", fotos:4, capa:[3,2]}
+];
+const TEXTOS = {
+ sobre:`<p>A Montvern nasceu entre o fim de tarde à beira do lago e o imaginário da Riviera: Mônaco, Saint-Tropez, regatas e brindes de vitória.</p><p>Cada peça leva uma ilustração em aquarela pensada para ser vista de costas, sobre uma base limpa e atemporal.</p><p>Roupas para quem vive o dia sem pressa e guarda as boas histórias.</p>`,
+ faq:`<h2>Como faço meu pedido?</h2><p>Escolha a peça e o tamanho, adicione ao carrinho, informe seu CEP e clique em finalizar. O pedido chega pronto no nosso WhatsApp, onde confirmamos frete, prazo e pagamento.</p><h2>Quais as formas de pagamento?</h2><p>Pix e cartão.</p><h2>Quais tamanhos vocês têm?</h2><p>P, M e G. Na dúvida sobre o tamanho, fale com a gente no WhatsApp.</p><h2>Do que são feitas as peças?</h2><p>As camisetas são 100% algodão e o moletom é de mescla de algodão.</p>`,
+ envio:`<p>Enviamos para todo o Brasil. O valor do frete e o prazo de entrega dependem da sua região: informe seu CEP no carrinho e enviamos a cotação pelo WhatsApp junto com o pedido.</p><p>Após o envio, você recebe o código de rastreio.</p>`,
+ trocas:`<p>Precisa trocar ou devolver uma peça? Fale com a gente pelo WhatsApp que orientamos todo o processo.</p><p>Pelo Código de Defesa do Consumidor, compras online podem ser desistidas em até 7 dias após o recebimento.</p>`,
+ privacidade:`<p>Usamos seus dados (nome, contato e endereço) só para entregar seu pedido e falar com você sobre ele. Não vendemos nem compartilhamos seus dados.</p>`
+};
+/* ================================================== */
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const brl = v => v.toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
+const foto = (p,n) => `fotos/${p.id}/${p.id}-${String(n).padStart(2,"0")}.jpg`;
+const preco = p => p.preco == null ? `<span class="pend">Preço a definir</span>` : brl(p.preco);
+const byId = id => PRODUTOS.find(p => p.id === id);
+const wa = txt => LOJA.whatsapp ? `https://wa.me/${LOJA.whatsapp}?text=${encodeURIComponent(txt)}` : "";
+
+let cart = [], cep = "", cepInfo = "";
+try { cart = JSON.parse(localStorage.getItem("mv-cart")) || []; } catch(e) {}
+cart = cart.filter(l => byId(l.id));
+const save = () => { try { localStorage.setItem("mv-cart", JSON.stringify(cart)); } catch(e) {} };
+
+const card = p => `<a class="card" href="#produto-${p.id}">
+ <div class="ph">${p === PRODUTOS[0] ? `<span class="tag">Novo</span>` : ""}<img src="${foto(p,p.capa[0])}" alt="${esc(p.nome)}" loading="lazy"><img src="${foto(p,p.capa[1])}" alt="" loading="lazy"></div>
+ <h3>${esc(p.nome)}</h3><p>${preco(p)}</p></a>`;
+const catBlock = (c, img) => `<a class="cat" href="#loja-${c.toLowerCase()}"><img src="${img}" alt="${c}" loading="lazy"><div><h3>${c}</h3><span>Ver ${c.toLowerCase()}</span></div></a>`;
+const cats = `<div class="cats">${catBlock("Camisetas","fotos/camiseta-monaco/camiseta-monaco-02.jpg")}${catBlock("Moletons","fotos/moletom-mont-vern/moletom-mont-vern-06.jpg")}</div>`;
+
+const views = {
+ inicio: () => `
+  <section class="hero">
+   <img src="fotos/ambientacao/ambientacao-01.jpg" alt="Pôr do sol com lua sobre as árvores">
+   <img src="fotos/moletom-mont-vern/moletom-mont-vern-10.jpg" alt="Moletom Mont Vern à beira do lago">
+   <img src="fotos/camiseta-champagne/camiseta-champagne-09.jpg" alt="Camiseta Champagne vista de costas">
+   <div class="copy pad"><div class="up">${esc(LOJA.colecao)}</div><h1>Montvern</h1><a class="btn light" href="#loja">Comprar agora</a></div>
+  </section>
+  <section class="band pad"><div class="wrap">
+   <div class="head"><h2>Novidades</h2><a href="#loja">Ver tudo</a></div>
+   <div class="grid">${PRODUTOS.slice(0,4).map(card).join("")}</div>
+  </div></section>
+  <section class="pad" style="padding-bottom:clamp(40px,6vw,96px)"><div class="wrap">${cats}</div></section>
+  <section class="band pad" style="background:var(--soft)"><div class="wrap story">
+   <img src="fotos/moletom-mont-vern/moletom-mont-vern-03.jpg" alt="Detalhe da arte com troféu nas costas do moletom" loading="lazy">
+   <div><div class="up" style="color:var(--green);margin-bottom:12px">Sobre a marca</div><h2>Feita para ser vista de costas</h2>${TEXTOS.sobre}<p><a class="btn line" href="#sobre">Conheça a Montvern</a></p></div>
+  </div></section>`,
+ loja: cat => {
+  const list = PRODUTOS.filter(p => !cat || p.cat.toLowerCase() === cat);
+  const f = ["Tudo","Camisetas","Moletons"].map(c => { const k = c === "Tudo" ? "" : c.toLowerCase(); return `<button type="button" data-cat="${k}" aria-pressed="${k === (cat||"")}">${c}</button>`; }).join("");
+  return `<section class="band pad"><div class="wrap">
+   <div class="head"><h2>${cat ? esc(cat) : "Loja"}</h2><div class="filters">${f}</div></div>
+   <div class="grid">${list.map(card).join("")}</div></div></section>`;
+ },
+ novidades: () => `<section class="band pad"><div class="wrap"><div class="head"><h2>Novidades</h2></div><div class="grid">${PRODUTOS.map(card).join("")}</div></div></section>`,
+ vestuario: () => `<section class="band pad"><div class="wrap"><div class="head"><h2>Vestuário</h2></div>${cats}</div></section>`,
+ produto: id => {
+  const p = byId(id); if (!p) return views.loja();
+  const fotos = Array.from({length:p.fotos}, (_,i) => `<img src="${foto(p,i+1)}" alt="${esc(p.nome)}, foto ${i+1}" ${i>1?'loading="lazy"':""}>`).join("");
+  return `<section class="band pad" style="padding-top:24px"><div class="wrap">
+   <div class="crumbs"><a href="#loja">Loja</a> / <a href="#loja-${p.cat.toLowerCase()}">${p.cat}</a> / ${esc(p.nome)}</div>
+   <div class="pdp">
+    <div class="gal">${fotos}</div>
+    <div class="info">
+     <h1>${esc(p.nome)}</h1>
+     <div class="price">${preco(p)}</div>
+     <div><div class="up" style="margin-bottom:10px">Tamanho</div>
+      <div class="sizes" id="sizes">${p.tamanhos.map(t => `<button type="button" aria-pressed="false" data-s="${t}">${t}</button>`).join("")}</div></div>
+     <button class="btn" id="add" data-id="${p.id}" style="width:100%">Selecione um tamanho</button>
+     <div>
+      <details open><summary>Descrição</summary><p>${esc(p.desc)}</p></details>
+      <details><summary>Composição e cuidados</summary><p>${p.tecido ? esc(p.tecido) : `<span class="pend">A preencher: tecido</span>`}</p></details>
+      <details><summary>Envio e trocas</summary><p>Enviamos para todo o Brasil. Frete e prazo calculados pelo seu CEP no carrinho. Veja <a href="#envio" style="text-decoration:underline">envio</a> e <a href="#trocas" style="text-decoration:underline">trocas</a>.</p></details>
+     </div>
+    </div>
+   </div>
+   <div class="head" style="margin-top:clamp(48px,6vw,96px)"><h2>Você também pode gostar</h2></div>
+   <div class="grid">${PRODUTOS.filter(x => x !== p).slice(0,4).map(card).join("")}</div>
+  </div></section>`;
+ },
+ texto: (titulo, html) => `<section class="band pad"><div class="page"><h1>${titulo}</h1>${html}</div></section>`
+};
+
+function route(){
+ const h = decodeURIComponent(location.hash.slice(1)) || "inicio";
+ let html;
+ if (h.startsWith("produto-")) html = views.produto(h.slice(8));
+ else if (h.startsWith("loja-")) html = views.loja(h.slice(5));
+ else if (h === "loja") html = views.loja();
+ else if (h === "novidades") html = views.novidades();
+ else if (h === "vestuario") html = views.vestuario();
+ else if (h === "sobre") html = views.texto("Sobre", TEXTOS.sobre);
+ else if (h === "faq") html = views.texto("Perguntas frequentes", TEXTOS.faq);
+ else if (h === "envio") html = views.texto("Envio", TEXTOS.envio);
+ else if (h === "trocas") html = views.texto("Trocas e devoluções", TEXTOS.trocas);
+ else if (h === "privacidade") html = views.texto("Privacidade", TEXTOS.privacidade);
+ else html = views.inicio();
+ $("app").innerHTML = html;
+ document.querySelectorAll(".menu a").forEach(a => a.toggleAttribute("aria-current", a.getAttribute("href") === "#" + h.split("-")[0]));
+ $("mob").classList.remove("open"); $("burger").setAttribute("aria-expanded","false");
+ closeAll(); window.scrollTo(0,0);
+}
+
+/* Carrinho */
+function drawCart(){
+ const n = cart.reduce((s,l) => s + l.q, 0);
+ $("count").textContent = n || "";
+ if (!cart.length){ $("cartBody").innerHTML = `<p class="empty">Seu carrinho está vazio.</p>`; $("cartFoot").innerHTML = `<a class="btn" href="#loja">Ver produtos</a>`; return; }
+ $("cartBody").innerHTML = cart.map((l,i) => { const p = byId(l.id); return `<div class="line"><img src="${foto(p,p.capa[0])}" alt=""><div>
+  <h3>${esc(p.nome)}</h3><p>Tamanho ${esc(l.s)}</p><p>${preco(p)}</p>
+  <div class="qty"><button type="button" data-q="${i}" data-d="-1" aria-label="Diminuir">−</button><span>${l.q}</span><button type="button" data-q="${i}" data-d="1" aria-label="Aumentar">+</button><button type="button" class="rm" data-rm="${i}">Remover</button></div></div></div>`; }).join("");
+ const pend = cart.some(l => byId(l.id).preco == null);
+ const total = cart.reduce((s,l) => s + (byId(l.id).preco || 0) * l.q, 0);
+ $("cartFoot").innerHTML = `<div style="display:flex;justify-content:space-between"><span class="up">Subtotal</span><strong>${pend ? `<span class="pend">Preço a definir</span>` : brl(total)}</strong></div>
+  <label class="up" for="cep" style="margin-top:4px">Calcular frete</label>
+  <div style="display:flex;gap:8px"><input id="cep" inputmode="numeric" autocomplete="postal-code" placeholder="00000-000" maxlength="9" value="${esc(cep)}" style="flex:1;min-height:48px;font:16px Archivo,sans-serif;border:1px solid var(--line);padding:0 12px"><button class="btn line" type="button" id="bCep" style="height:48px;align-self:center">OK</button></div>
+  <p id="cepMsg" style="margin:0;font-size:14px;color:var(--mute)">${cepInfo ? esc(cepInfo) + ". " : ""}O valor e o prazo do frete são enviados no WhatsApp junto com o pedido. Pagamento por Pix ou cartão.</p>
+  <button class="btn" id="checkout" type="button">Finalizar pelo WhatsApp</button>
+  <p id="coMsg" style="margin:0;font-size:14px" role="status"></p>`;
+}
+function checkout(){
+ const linhas = cart.map(l => { const p = byId(l.id); return `• ${l.q}x ${p.nome} (tam. ${l.s})${p.preco != null ? " - " + brl(p.preco * l.q) : ""}`; });
+ const pend = cart.some(l => byId(l.id).preco == null);
+ const total = cart.reduce((s,l) => s + (byId(l.id).preco || 0) * l.q, 0);
+ const msg = `Olá! Quero fazer este pedido na Montvern:\n${linhas.join("\n")}${pend ? "" : `\nSubtotal: ${brl(total)}`}\n\nCEP para o frete: ${cep || "(vou informar)"}${cepInfo ? " (" + cepInfo + ")" : ""}\nGostaria de saber o valor e o prazo do frete. Pagamento: Pix ou cartão.`;
+ const url = wa(msg);
+ if (!url){ $("coMsg").textContent = "WhatsApp da loja ainda não configurado."; return; }
+ const a = document.createElement("a"); a.href = url; a.target = "_blank"; a.rel = "noopener"; document.body.append(a); a.click(); a.remove();
+}
+
+async function buscaCep(){
+ const d = $("cep").value.replace(/\D/g,"");
+ if (d.length !== 8){ $("cepMsg").textContent = "Digite um CEP com 8 números."; return; }
+ cep = d.slice(0,5) + "-" + d.slice(5); $("cep").value = cep; cepInfo = "";
+ try { const j = await (await fetch(`https://viacep.com.br/ws/${d}/json/`)).json(); if (j && !j.erro) cepInfo = `${j.localidade}/${j.uf}`; } catch(e) {}
+ $("cepMsg").textContent = (cepInfo ? `Entrega para ${cepInfo}. ` : `CEP ${cep} anotado. `) + "Enviamos o valor e o prazo do frete pelo WhatsApp junto com o pedido.";
+}
+
+/* Gavetas */
+function open(id){ closeAll(); $(id).classList.add("on"); $(id).setAttribute("aria-hidden","false"); $("shade").classList.add("on"); if (id === "search") setTimeout(() => $("q").focus(), 50); }
+function closeAll(){ ["cart","acc","search"].forEach(id => { $(id).classList.remove("on"); $(id).setAttribute("aria-hidden","true"); }); $("shade").classList.remove("on"); }
+function toast(t){ $("toast").textContent = t; $("toast").classList.add("on"); clearTimeout(toast.t); toast.t = setTimeout(() => $("toast").classList.remove("on"), 2200); }
+
+document.addEventListener("click", e => {
+ const t = e.target;
+ if (t.closest("[data-close]") || t === $("shade")) return closeAll();
+ const f = t.closest("[data-cat]"); if (f){ location.hash = f.dataset.cat ? "loja-" + f.dataset.cat : "loja"; return; }
+ const s = t.closest("#sizes button");
+ if (s){ document.querySelectorAll("#sizes button").forEach(b => b.setAttribute("aria-pressed", b === s)); $("add").textContent = "Adicionar ao carrinho"; return; }
+ if (t.closest("#add")){
+  const sel = document.querySelector('#sizes [aria-pressed="true"]');
+  if (!sel){ toast("Escolha um tamanho"); return; }
+  const id = $("add").dataset.id, l = cart.find(x => x.id === id && x.s === sel.dataset.s);
+  l ? l.q++ : cart.push({id, s:sel.dataset.s, q:1}); save(); drawCart(); open("cart"); return;
+ }
+ const q = t.closest("[data-q]"); if (q){ const l = cart[q.dataset.q]; l.q = Math.max(1, l.q + +q.dataset.d); save(); drawCart(); return; }
+ const rm = t.closest("[data-rm]"); if (rm){ cart.splice(+rm.dataset.rm, 1); save(); drawCart(); return; }
+ if (t.closest("#bCep")) buscaCep();
+ if (t.closest("#checkout")){ if (document.getElementById("cep") && $("cep").value.replace(/\D/g,"").length === 8 && !cep) buscaCep(); checkout(); }
+});
+$("bCart").onclick = () => open("cart");
+$("bAcc").onclick = () => open("acc");
+$("bSearch").onclick = () => open("search");
+$("burger").onclick = () => { const o = $("mob").classList.toggle("open"); $("burger").setAttribute("aria-expanded", o); };
+document.addEventListener("keydown", e => { if (e.key === "Escape") closeAll(); });
+$("q").addEventListener("input", () => {
+ const v = $("q").value.trim().toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
+ const r = v ? PRODUTOS.filter(p => (p.nome + " " + p.cat + " " + p.desc).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").includes(v)) : [];
+ $("results").innerHTML = v ? (r.length ? r.map(card).join("") : `<p class="empty">Nenhum produto encontrado.</p>`) : "";
+});
+$("results").addEventListener("click", e => { if (e.target.closest("a")) closeAll(); });
+
+/* Newsletter */
+$("news").addEventListener("submit", async e => {
+ e.preventDefault();
+ if (!LOJA.newsletter){ $("newsMsg").innerHTML = LOJA.instagram ? `Em breve! Enquanto isso, siga <a style="text-decoration:underline" target="_blank" rel="noopener" href="https://instagram.com/${esc(LOJA.instagram)}">@${esc(LOJA.instagram)}</a>.` : "Inscrição ainda não configurada."; return; }
+ const fd = new FormData(); fd.append("email", $("newsEmail").value);
+ let ok = false;
+ try { ok = (await fetch(LOJA.newsletter, {method:"POST", headers:{Accept:"application/json"}, body:fd})).ok; } catch(err) {}
+ $("newsMsg").textContent = ok ? "Obrigado! Você vai receber nossas novidades." : "Não foi possível inscrever agora. Tente de novo.";
+ if (ok) $("news").reset();
+});
+
+/* Rodapé */
+$("year").textContent = new Date().getFullYear();
+$("social").innerHTML = [LOJA.instagram && `<li><a target="_blank" rel="noopener" href="https://instagram.com/${esc(LOJA.instagram)}">Instagram</a></li>`, LOJA.whatsapp && `<li><a target="_blank" rel="noopener" href="https://wa.me/${esc(LOJA.whatsapp)}">WhatsApp</a></li>`].filter(Boolean).join("") || `<li><span class="pend">A preencher</span></li>`;
+const accWa = wa("Olá! Tenho uma dúvida sobre meu pedido Montvern."); accWa ? $("accWa").href = accWa : $("accWa").remove();
+
+addEventListener("hashchange", route);
+drawCart(); route();
+}
+</script>
+</body>
+</html>
