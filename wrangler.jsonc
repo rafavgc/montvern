@@ -1,0 +1,11 @@
+{
+  // Configuração do Cloudflare para a loja Montvern.
+  "name": "montvern",
+  "main": "worker.js",
+  "compatibility_date": "2025-09-01",
+  "assets": { "directory": ".", "binding": "ASSETS" },
+  "durable_objects": { "bindings": [{ "name": "PEDIDOS", "class_name": "Pedidos" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Pedidos"] }],
+  "keep_vars": true,
+  "observability": { "enabled": true }
+}

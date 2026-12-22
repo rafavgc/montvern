@@ -152,12 +152,34 @@ details p,details ul{color:#444;margin:12px 0 0}
 .qty{display:flex;align-items:center;gap:6px;margin-top:6px}
 .qty button{width:36px;height:36px;border:1px solid var(--line);background:#fff}
 .qty .rm{width:auto;border:0;text-decoration:underline;font-size:13px;margin-left:auto;color:var(--mute)}
-.search{position:fixed;top:0;left:0;right:0;background:#fff;z-index:50;transform:translateY(-100%);transition:transform .3s;max-height:90vh;overflow:auto}
-.search.on{transform:none}
+.search{position:fixed;top:0;left:0;right:0;background:#fff;z-index:50;transform:translateY(-100%);transition:transform .3s,visibility .3s;max-height:90vh;overflow:auto;visibility:hidden}
+.search.on{transform:none;visibility:visible}
 .search input{width:100%;font:22px Archivo,sans-serif;border:0;border-bottom:1px solid var(--ink);padding:12px 0;outline:0}
 .empty{color:var(--mute)}
 .toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,120px);background:var(--ink);color:#fff;padding:14px 22px;z-index:60;transition:transform .3s,visibility .3s;font-size:14px;visibility:hidden}
 .toast.on{transform:translate(-50%,0);visibility:visible}
+/* Finalizar compra */
+.co{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:start}
+@media(max-width:860px){.co{grid-template-columns:1fr}}
+.co h1{font-size:clamp(24px,2.6vw,32px);margin-bottom:8px}
+fieldset{border:0;padding:0;margin:24px 0 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 14px}
+@media(max-width:520px){fieldset{grid-template-columns:1fr}}
+legend{font-size:13px;text-transform:uppercase;letter-spacing:.08em;font-weight:700;margin-bottom:12px;padding:0}
+.f2,.hint:empty{grid-column:1/-1}
+fieldset label{display:block;font-size:14px;margin-bottom:4px}
+fieldset input:not([type=radio]){width:100%;min-height:48px;font:16px Archivo,sans-serif;border:1px solid #cfcfcf;padding:0 12px;background:#fff;color:var(--ink)}
+fieldset input[aria-invalid=true]{border-color:#b42318}
+.hint{font-size:14px;color:var(--mute);margin:0}
+.opt{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;border:1px solid var(--line);padding:14px;margin-bottom:8px;cursor:pointer}
+.opt:has(input:checked){border-color:var(--ink)}
+.opt input{width:20px;height:20px;accent-color:#111}
+.sum{background:var(--soft);padding:24px;position:sticky;top:96px;display:grid;gap:12px}
+@media(max-width:860px){.sum{position:static}}
+.sum h2{font-size:15px}
+.si{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:12px;align-items:center;font-size:14px;margin-bottom:8px}
+.si img{aspect-ratio:2/3;object-fit:cover}
+.sum .row{display:flex;justify-content:space-between;font-size:15px}
+.sum .tot{border-top:1px solid #d6d6d6;padding-top:12px;font-weight:700;font-size:18px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -220,7 +242,7 @@ details p,details ul{color:#444;margin:12px 0 0}
 <aside class="drawer" id="acc" aria-label="Conta" aria-hidden="true">
  <div class="top"><h2>Conta</h2><button class="x" data-close aria-label="Fechar">×</button></div>
  <div class="body">
-  <p>Ainda não temos cadastro no site: seu pedido é confirmado e acompanhado pelo WhatsApp, com código de rastreio.</p>
+  <p>Não é preciso criar conta para comprar. Depois do pagamento, você recebe a confirmação por e-mail e o código de rastreio quando o pedido for enviado.</p><p>Dúvidas sobre um pedido? Fale com a gente:</p>
   <p><a class="btn" id="accWa" target="_blank" rel="noopener">Falar no WhatsApp</a></p>
  </div>
 </aside>
@@ -243,24 +265,12 @@ const LOJA = {
  newsletter: "",               // opcional: endereço de um formulário (ex.: Formspree) para guardar e-mails
  colecao: "Essential Collection"   // nome da coleção mostrado na capa
 };
-// preco: em reais (ex.: 129.9). null = "Preço a definir".
-// tamanhos: os tamanhos à venda. tecido: composição. Tudo PENDENTE até você confirmar.
-const PRODUTOS = [
- {id:"camiseta-champagne", nome:"Camiseta Champagne", cat:"Camisetas", preco:149.99, tamanhos:["P","M","G"], tecido:"100% algodão",
-  desc:"Camiseta branca com estampa grande em aquarela nas costas: três garrafas de champagne estourando.", fotos:10, capa:[5,1]},
- {id:"camiseta-monaco", nome:"Camiseta Mônaco", cat:"Camisetas", preco:149.99, tamanhos:["P","M","G"], tecido:"100% algodão",
-  desc:"Camiseta branca com ilustração colorida do circuito de Mônaco nas costas.", fotos:4, capa:[1,2]},
- {id:"moletom-mont-vern", nome:"Moletom Mont Vern Drive Team", cat:"Moletons", preco:249.99, tamanhos:["P","M","G"], tecido:"Mescla de algodão",
-  desc:"Moletom off-white com capuz, brasão verde bordado no peito e arte com troféu nas costas.", fotos:12, capa:[5,3]},
- {id:"camiseta-yacht-club", nome:"Camiseta Yacht Club Saint-Tropez", cat:"Camisetas", preco:149.99, tamanhos:["P","M","G"], tecido:"100% algodão",
-  desc:"Camiseta azul-marinho com estampa clara do Yacht Club Saint-Tropez nas costas.", fotos:2, capa:[2,1]},
- {id:"camiseta-branca", nome:"Camiseta Branca Montvern", cat:"Camisetas", preco:149.99, tamanhos:["P","M","G"], tecido:"100% algodão",
-  desc:"Camiseta branca essencial com a assinatura Montvern bordada no peito.", fotos:4, capa:[3,2]}
-];
+// Produtos, preços, tamanhos e tecidos ficam no arquivo produtos.json.
+let PRODUTOS = [];
 const TEXTOS = {
  sobre:`<p>A Montvern nasceu entre o fim de tarde à beira do lago e o imaginário da Riviera: Mônaco, Saint-Tropez, regatas e brindes de vitória.</p><p>Cada peça leva uma ilustração em aquarela pensada para ser vista de costas, sobre uma base limpa e atemporal.</p><p>Roupas para quem vive o dia sem pressa e guarda as boas histórias.</p>`,
- faq:`<h2>Como faço meu pedido?</h2><p>Escolha a peça e o tamanho, adicione ao carrinho, informe seu CEP e clique em finalizar. O pedido chega pronto no nosso WhatsApp, onde confirmamos frete, prazo e pagamento.</p><h2>Quais as formas de pagamento?</h2><p>Pix e cartão.</p><h2>Quais tamanhos vocês têm?</h2><p>P, M e G. Na dúvida sobre o tamanho, fale com a gente no WhatsApp.</p><h2>Do que são feitas as peças?</h2><p>As camisetas são 100% algodão e o moletom é de mescla de algodão.</p>`,
- envio:`<p>Enviamos para todo o Brasil. O valor do frete e o prazo de entrega dependem da sua região: informe seu CEP no carrinho e enviamos a cotação pelo WhatsApp junto com o pedido.</p><p>Após o envio, você recebe o código de rastreio.</p>`,
+ faq:`<h2>Como faço meu pedido?</h2><p>Escolha a peça e o tamanho, adicione ao carrinho e clique em finalizar compra. Preencha seus dados e endereço, escolha o frete e pague com segurança pelo Mercado Pago.</p><h2>Quais as formas de pagamento?</h2><p>Pix, cartão de crédito e boleto, pelo Mercado Pago.</p><h2>Preciso criar uma conta?</h2><p>Não. Você compra só com seus dados de entrega e recebe a confirmação por e-mail.</p><h2>Quais tamanhos vocês têm?</h2><p>P, M e G. Na dúvida sobre o tamanho, fale com a gente no WhatsApp.</p><h2>Do que são feitas as peças?</h2><p>As camisetas são 100% algodão e o moletom é de mescla de algodão.</p>`,
+ envio:`<p>Enviamos para todo o Brasil pelos Correios e transportadoras parceiras. O valor e o prazo do frete são calculados pelo seu CEP na finalização da compra, e você escolhe a opção que preferir.</p><p>O prazo começa a contar depois da confirmação do pagamento.</p><p>Após o envio, você recebe o código de rastreio.</p>`,
  trocas:`<p>Precisa trocar ou devolver uma peça? Fale com a gente pelo WhatsApp que orientamos todo o processo.</p><p>Pelo Código de Defesa do Consumidor, compras online podem ser desistidas em até 7 dias após o recebimento.</p>`,
  privacidade:`<p>Usamos seus dados (nome, contato e endereço) só para entregar seu pedido e falar com você sobre ele. Não vendemos nem compartilhamos seus dados.</p>`
 };
@@ -274,9 +284,8 @@ const preco = p => p.preco == null ? `<span class="pend">Preço a definir</span>
 const byId = id => PRODUTOS.find(p => p.id === id);
 const wa = txt => LOJA.whatsapp ? `https://wa.me/${LOJA.whatsapp}?text=${encodeURIComponent(txt)}` : "";
 
-let cart = [], cep = "", cepInfo = "";
+let cart = [], fretes = [];
 try { cart = JSON.parse(localStorage.getItem("mv-cart")) || []; } catch(e) {}
-cart = cart.filter(l => byId(l.id));
 const save = () => { try { localStorage.setItem("mv-cart", JSON.stringify(cart)); } catch(e) {} };
 
 const card = p => `<a class="card" href="#produto-${p.id}">
@@ -327,13 +336,61 @@ const views = {
      <div>
       <details open><summary>Descrição</summary><p>${esc(p.desc)}</p></details>
       <details><summary>Composição e cuidados</summary><p>${p.tecido ? esc(p.tecido) : `<span class="pend">A preencher: tecido</span>`}</p></details>
-      <details><summary>Envio e trocas</summary><p>Enviamos para todo o Brasil. Frete e prazo calculados pelo seu CEP no carrinho. Veja <a href="#envio" style="text-decoration:underline">envio</a> e <a href="#trocas" style="text-decoration:underline">trocas</a>.</p></details>
+      <details><summary>Envio e trocas</summary><p>Enviamos para todo o Brasil. Frete e prazo calculados pelo seu CEP na finalização da compra. Veja <a href="#envio" style="text-decoration:underline">envio</a> e <a href="#trocas" style="text-decoration:underline">trocas</a>.</p></details>
      </div>
     </div>
    </div>
    <div class="head" style="margin-top:clamp(48px,6vw,96px)"><h2>Você também pode gostar</h2></div>
    <div class="grid">${PRODUTOS.filter(x => x !== p).slice(0,4).map(card).join("")}</div>
   </div></section>`;
+ },
+ checkout: () => {
+  if (!cart.length) return `<section class="band pad"><div class="page"><h1>Finalizar compra</h1><p>Seu carrinho está vazio.</p><p><a class="btn" href="#loja">Ver produtos</a></p></div></section>`;
+  const campo = (id, rot, extra = "") => `<label for="${id}">${rot}</label><input id="${id}" name="${id}" ${extra}>`;
+  return `<section class="band pad" style="padding-top:24px"><div class="wrap">
+   <div class="crumbs"><a href="#loja">Loja</a> / Finalizar compra</div>
+   <div class="co">
+    <form id="coForm" novalidate>
+     <h1>Finalizar compra</h1>
+     <fieldset><legend>Seus dados</legend>
+      <div class="f2">${campo("cNome","Nome completo",'autocomplete="name" required')}</div>
+      <div class="f2">${campo("cEmail","E-mail",'type="email" autocomplete="email" required')}</div>
+      <div>${campo("cTel","Celular com DDD",'type="tel" inputmode="tel" autocomplete="tel-national" placeholder="(43) 99999-9999" required')}</div>
+      <div>${campo("cCpf","CPF",'inputmode="numeric" placeholder="000.000.000-00" required')}</div>
+     </fieldset>
+     <fieldset><legend>Endereço de entrega</legend>
+      <div>${campo("eCep","CEP",'inputmode="numeric" autocomplete="postal-code" placeholder="00000-000" maxlength="9" required')}</div>
+      <div class="hint" id="cepHint"></div>
+      <div class="f2">${campo("eRua","Rua",'autocomplete="address-line1" required')}</div>
+      <div>${campo("eNum","Número",'required')}</div>
+      <div>${campo("eComp","Complemento (opcional)",'autocomplete="address-line2"')}</div>
+      <div>${campo("eBairro","Bairro",'required')}</div>
+      <div>${campo("eCidade","Cidade",'autocomplete="address-level2" required')}</div>
+      <div>${campo("eUf","Estado (UF)",'maxlength="2" autocomplete="address-level1" required')}</div>
+     </fieldset>
+     <fieldset><legend>Entrega</legend>
+      <div class="f2" id="fretes"><button type="button" class="btn line" id="calcFrete">Calcular frete</button></div>
+     </fieldset>
+    </form>
+    <aside class="sum">
+     <h2>Resumo</h2>
+     <div id="sumItens"></div>
+     <div class="row"><span>Subtotal</span><span id="sSub"></span></div>
+     <div class="row"><span>Frete</span><span id="sFrete">Calcule pelo CEP</span></div>
+     <div class="row tot"><span>Total</span><span id="sTot"></span></div>
+     <button type="button" class="btn" id="pagar" style="width:100%">Ir para o pagamento</button>
+     <p id="payMsg" class="hint" role="status"></p>
+     <p class="hint">Pagamento seguro pelo Mercado Pago: Pix, cartão de crédito ou boleto.</p>
+    </aside>
+   </div>
+  </div></section>`;
+ },
+ retorno: (st, cod) => {
+  const t = { sucesso:["Pedido confirmado!","Recebemos seu pagamento. Você vai receber a confirmação por e-mail e o código de rastreio assim que o pedido for enviado."],
+   pendente:["Pedido recebido","Seu pagamento está sendo processado. Se pagou com Pix ou boleto, a confirmação chega assim que o pagamento for compensado."],
+   falha:["Pagamento não concluído","O pagamento não foi aprovado. Seu carrinho continua salvo: você pode tentar de novo com outra forma de pagamento."] }[st] || ["Pedido",""];
+  return `<section class="band pad"><div class="page"><h1>${t[0]}</h1>${cod ? `<p>Número do pedido: <b>${esc(cod)}</b></p>` : ""}<p>${t[1]}</p>
+   <p><a class="btn" href="${st === "falha" ? "#checkout" : "#loja"}">${st === "falha" ? "Tentar de novo" : "Continuar comprando"}</a></p></div></section>`;
  },
  texto: (titulo, html) => `<section class="band pad"><div class="page"><h1>${titulo}</h1>${html}</div></section>`
 };
@@ -351,11 +408,14 @@ function route(){
  else if (h === "envio") html = views.texto("Envio", TEXTOS.envio);
  else if (h === "trocas") html = views.texto("Trocas e devoluções", TEXTOS.trocas);
  else if (h === "privacidade") html = views.texto("Privacidade", TEXTOS.privacidade);
+ else if (h === "checkout") html = views.checkout();
+ else if (h === "pedido") html = views.retorno(retorno.st, retorno.cod);
  else html = views.inicio();
  $("app").innerHTML = html;
  document.querySelectorAll(".menu a").forEach(a => a.toggleAttribute("aria-current", a.getAttribute("href") === "#" + h.split("-")[0]));
  $("mob").classList.remove("open"); $("burger").setAttribute("aria-expanded","false");
  closeAll(); window.scrollTo(0,0);
+ if (h === "checkout" && cart.length) iniciarCheckout();
 }
 
 /* Carrinho */
@@ -369,28 +429,92 @@ function drawCart(){
  const pend = cart.some(l => byId(l.id).preco == null);
  const total = cart.reduce((s,l) => s + (byId(l.id).preco || 0) * l.q, 0);
  $("cartFoot").innerHTML = `<div style="display:flex;justify-content:space-between"><span class="up">Subtotal</span><strong>${pend ? `<span class="pend">Preço a definir</span>` : brl(total)}</strong></div>
-  <label class="up" for="cep" style="margin-top:4px">Calcular frete</label>
-  <div style="display:flex;gap:8px"><input id="cep" inputmode="numeric" autocomplete="postal-code" placeholder="00000-000" maxlength="9" value="${esc(cep)}" style="flex:1;min-height:48px;font:16px Archivo,sans-serif;border:1px solid var(--line);padding:0 12px"><button class="btn line" type="button" id="bCep" style="height:48px;align-self:center">OK</button></div>
-  <p id="cepMsg" style="margin:0;font-size:14px;color:var(--mute)">${cepInfo ? esc(cepInfo) + ". " : ""}O valor e o prazo do frete são enviados no WhatsApp junto com o pedido. Pagamento por Pix ou cartão.</p>
-  <button class="btn" id="checkout" type="button">Finalizar pelo WhatsApp</button>
+  <p style="margin:0;font-size:14px;color:var(--mute)">Frete calculado na próxima etapa. Pague com Pix, cartão ou boleto.</p>
+  <a class="btn" href="#checkout">Finalizar compra</a>
+  <button type="button" id="checkout" style="background:none;border:0;text-decoration:underline;font-size:14px;color:var(--mute);min-height:44px">Prefiro comprar pelo WhatsApp</button>
   <p id="coMsg" style="margin:0;font-size:14px" role="status"></p>`;
 }
 function checkout(){
  const linhas = cart.map(l => { const p = byId(l.id); return `• ${l.q}x ${p.nome} (tam. ${l.s})${p.preco != null ? " - " + brl(p.preco * l.q) : ""}`; });
  const pend = cart.some(l => byId(l.id).preco == null);
  const total = cart.reduce((s,l) => s + (byId(l.id).preco || 0) * l.q, 0);
- const msg = `Olá! Quero fazer este pedido na Montvern:\n${linhas.join("\n")}${pend ? "" : `\nSubtotal: ${brl(total)}`}\n\nCEP para o frete: ${cep || "(vou informar)"}${cepInfo ? " (" + cepInfo + ")" : ""}\nGostaria de saber o valor e o prazo do frete. Pagamento: Pix ou cartão.`;
+ const msg = `Olá! Quero fazer este pedido na Montvern:\n${linhas.join("\n")}${pend ? "" : `\nSubtotal: ${brl(total)}`}\n\nMeu CEP para o frete: `;
  const url = wa(msg);
  if (!url){ $("coMsg").textContent = "WhatsApp da loja ainda não configurado."; return; }
  const a = document.createElement("a"); a.href = url; a.target = "_blank"; a.rel = "noopener"; document.body.append(a); a.click(); a.remove();
 }
 
-async function buscaCep(){
- const d = $("cep").value.replace(/\D/g,"");
- if (d.length !== 8){ $("cepMsg").textContent = "Digite um CEP com 8 números."; return; }
- cep = d.slice(0,5) + "-" + d.slice(5); $("cep").value = cep; cepInfo = "";
- try { const j = await (await fetch(`https://viacep.com.br/ws/${d}/json/`)).json(); if (j && !j.erro) cepInfo = `${j.localidade}/${j.uf}`; } catch(e) {}
- $("cepMsg").textContent = (cepInfo ? `Entrega para ${cepInfo}. ` : `CEP ${cep} anotado. `) + "Enviamos o valor e o prazo do frete pelo WhatsApp junto com o pedido.";
+/* Finalizar compra */
+const itensApi = () => cart.map(l => ({id:l.id, s:l.s, q:l.q}));
+const so = v => String(v || "").replace(/\D/g,"");
+function resumo(){
+ if (!$("sumItens")) return;
+ $("sumItens").innerHTML = cart.map(l => { const p = byId(l.id); return `<div class="si"><img src="${foto(p,p.capa[0])}" alt=""><div><b>${esc(p.nome)}</b><br>Tam. ${esc(l.s)} · ${l.q}x</div><span>${brl(p.preco*l.q)}</span></div>`; }).join("");
+ const sub = cart.reduce((s,l) => s + byId(l.id).preco * l.q, 0);
+ const f = fretes.find(o => o.id === (document.querySelector('input[name="frete"]:checked')||{}).value);
+ $("sSub").textContent = brl(sub);
+ $("sFrete").textContent = f ? brl(f.preco) : "Calcule pelo CEP";
+ $("sTot").textContent = brl(sub + (f ? f.preco : 0));
+}
+function iniciarCheckout(){
+ fretes = [];
+ try { const d = JSON.parse(localStorage.getItem("mv-dados")) || {}; for (const k in d) if ($(k)) $(k).value = d[k]; } catch(e) {}
+ resumo();
+ $("coForm").addEventListener("input", e => {
+  if (e.target.id === "eCep"){ const d = so(e.target.value); if (d.length === 8){ e.target.value = d.slice(0,5)+"-"+d.slice(5); buscaEndereco(d); } }
+  if (e.target.name === "frete") resumo();
+ });
+ $("coForm").addEventListener("change", e => { if (e.target.name === "frete") resumo(); });
+}
+async function buscaEndereco(d){
+ $("cepHint").textContent = "Buscando endereço...";
+ try {
+  const j = await (await fetch(`https://viacep.com.br/ws/${d}/json/`)).json();
+  if (j && !j.erro){ $("eRua").value ||= j.logradouro || ""; $("eBairro").value ||= j.bairro || ""; $("eCidade").value = j.localidade || ""; $("eUf").value = j.uf || ""; $("cepHint").textContent = ""; $("eNum").focus(); }
+  else $("cepHint").textContent = "CEP não encontrado. Confira ou preencha o endereço.";
+ } catch(e) { $("cepHint").textContent = ""; }
+ calcFrete();
+}
+async function calcFrete(){
+ const cep = so($("eCep").value);
+ if (cep.length !== 8){ $("cepHint").textContent = "Digite o CEP para calcular o frete."; $("eCep").focus(); return; }
+ $("fretes").innerHTML = `<p class="hint">Calculando frete...</p>`;
+ let d = {};
+ try { d = await (await fetch("/api/frete", {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({cep, itens:itensApi()})})).json(); } catch(e) {}
+ if (!d.opcoes){
+  fretes = [];
+  $("fretes").innerHTML = `<p class="hint">${esc(d.erro || "Não foi possível calcular o frete agora.")}</p><button type="button" class="btn line" id="calcFrete">Tentar de novo</button>`;
+  resumo(); return;
+ }
+ fretes = d.opcoes;
+ $("fretes").innerHTML = fretes.map((o,i) => `<label class="opt"><input type="radio" name="frete" value="${esc(o.id)}" ${i?"":"checked"}><span><b>${esc(o.nome)}</b><br><small>${esc(o.prazo)}</small></span><b>${brl(o.preco)}</b></label>`).join("");
+ resumo();
+}
+function cpfOk(c){ c = so(c); if (c.length !== 11 || /^(\d)\1+$/.test(c)) return false; for (const n of [9,10]){ let s = 0; for (let i = 0; i < n; i++) s += +c[i]*(n+1-i); if ((s*10)%11%10 !== +c[n]) return false; } return true; }
+async function pagar(){
+ const v = id => $(id).value.trim(), msg = t => { $("payMsg").textContent = t; };
+ const erros = [];
+ if (v("cNome").split(/\s+/).length < 2) erros.push(["cNome","Informe nome e sobrenome."]);
+ if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v("cEmail"))) erros.push(["cEmail","Informe um e-mail válido."]);
+ if (![10,11].includes(so(v("cTel")).length)) erros.push(["cTel","Informe o celular com DDD."]);
+ if (!cpfOk(v("cCpf"))) erros.push(["cCpf","CPF inválido."]);
+ if (so(v("eCep")).length !== 8) erros.push(["eCep","Informe o CEP."]);
+ for (const [id,t] of [["eRua","Informe a rua."],["eNum","Informe o número."],["eBairro","Informe o bairro."],["eCidade","Informe a cidade."]]) if (!v(id)) erros.push([id,t]);
+ if (v("eUf").length !== 2) erros.push(["eUf","Informe a UF, ex.: PR."]);
+ document.querySelectorAll("#coForm input").forEach(i => i.removeAttribute("aria-invalid"));
+ if (erros.length){ erros.forEach(([id]) => $(id).setAttribute("aria-invalid","true")); $(erros[0][0]).focus(); msg(erros[0][1]); return; }
+ const fr = (document.querySelector('input[name="frete"]:checked')||{}).value;
+ if (!fr){ msg("Calcule e escolha uma opção de frete."); calcFrete(); return; }
+ const dados = {}; ["cNome","cEmail","cTel","cCpf","eCep","eRua","eNum","eComp","eBairro","eCidade","eUf"].forEach(k => dados[k] = v(k));
+ try { localStorage.setItem("mv-dados", JSON.stringify(dados)); } catch(e) {}
+ $("pagar").disabled = true; msg("Abrindo o pagamento seguro...");
+ let d = {};
+ try { d = await (await fetch("/api/checkout", {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({
+  cliente:{nome:dados.cNome, email:dados.cEmail, telefone:dados.cTel, cpf:dados.cCpf},
+  endereco:{cep:dados.eCep, rua:dados.eRua, numero:dados.eNum, complemento:dados.eComp, bairro:dados.eBairro, cidade:dados.eCidade, uf:dados.eUf},
+  itens:itensApi(), frete:fr })})).json(); } catch(e) {}
+ if (d.url){ location.href = d.url; return; }
+ $("pagar").disabled = false; msg(d.erro || "Não foi possível abrir o pagamento. Tente de novo ou compre pelo WhatsApp.");
 }
 
 /* Gavetas */
@@ -412,8 +536,9 @@ document.addEventListener("click", e => {
  }
  const q = t.closest("[data-q]"); if (q){ const l = cart[q.dataset.q]; l.q = Math.max(1, l.q + +q.dataset.d); save(); drawCart(); return; }
  const rm = t.closest("[data-rm]"); if (rm){ cart.splice(+rm.dataset.rm, 1); save(); drawCart(); return; }
- if (t.closest("#bCep")) buscaCep();
- if (t.closest("#checkout")){ if (document.getElementById("cep") && $("cep").value.replace(/\D/g,"").length === 8 && !cep) buscaCep(); checkout(); }
+ if (t.closest("#checkout")) checkout();
+ if (t.closest("#calcFrete")) calcFrete();
+ if (t.closest("#pagar")) pagar();
 });
 $("bCart").onclick = () => open("cart");
 $("bAcc").onclick = () => open("acc");
@@ -443,8 +568,18 @@ $("year").textContent = new Date().getFullYear();
 $("social").innerHTML = [LOJA.instagram && `<li><a target="_blank" rel="noopener" href="https://instagram.com/${esc(LOJA.instagram)}">Instagram</a></li>`, LOJA.whatsapp && `<li><a target="_blank" rel="noopener" href="https://wa.me/${esc(LOJA.whatsapp)}">WhatsApp</a></li>`].filter(Boolean).join("") || `<li><span class="pend">A preencher</span></li>`;
 const accWa = wa("Olá! Tenho uma dúvida sobre meu pedido Montvern."); accWa ? $("accWa").href = accWa : $("accWa").remove();
 
+const qs = new URLSearchParams(location.search);
+const retorno = { st: qs.get("retorno"), cod: qs.get("pedido") };
 addEventListener("hashchange", route);
-drawCart(); route();
+fetch("produtos.json").then(r => r.json()).then(lista => {
+ PRODUTOS = lista;
+ cart = cart.filter(l => { const p = byId(l.id); return p && p.tamanhos.includes(l.s); });
+ if (retorno.st){
+  if (retorno.st !== "falha"){ cart = []; save(); }
+  history.replaceState(null, "", location.pathname + "#pedido");
+ }
+ drawCart(); route();
+}).catch(() => { $("app").innerHTML = `<section class="band pad"><div class="page"><h1>Montvern</h1><p>Não foi possível carregar os produtos. Recarregue a página.</p></div></section>`; });
 }
 </script>
 </body>

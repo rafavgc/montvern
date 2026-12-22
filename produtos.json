@@ -1,0 +1,17 @@
+[
+ {"id":"camiseta-champagne","nome":"Camiseta Champagne","cat":"Camisetas","preco":149.99,"tamanhos":["P","M","G"],"tecido":"100% algodão",
+  "desc":"Camiseta branca com estampa grande em aquarela nas costas: três garrafas de champagne estourando.","fotos":10,"capa":[5,1],
+  "pacote":{"peso":0.3,"largura":20,"altura":4,"comprimento":30}},
+ {"id":"camiseta-monaco","nome":"Camiseta Mônaco","cat":"Camisetas","preco":149.99,"tamanhos":["P","M","G"],"tecido":"100% algodão",
+  "desc":"Camiseta branca com ilustração colorida do circuito de Mônaco nas costas.","fotos":4,"capa":[1,2],
+  "pacote":{"peso":0.3,"largura":20,"altura":4,"comprimento":30}},
+ {"id":"moletom-mont-vern","nome":"Moletom Mont Vern Drive Team","cat":"Moletons","preco":249.99,"tamanhos":["P","M","G"],"tecido":"Mescla de algodão",
+  "desc":"Moletom off-white com capuz, brasão verde bordado no peito e arte com troféu nas costas.","fotos":12,"capa":[5,3],
+  "pacote":{"peso":0.8,"largura":30,"altura":8,"comprimento":35}},
+ {"id":"camiseta-yacht-club","nome":"Camiseta Yacht Club Saint-Tropez","cat":"Camisetas","preco":149.99,"tamanhos":["P","M","G"],"tecido":"100% algodão",
+  "desc":"Camiseta azul-marinho com estampa clara do Yacht Club Saint-Tropez nas costas.","fotos":2,"capa":[2,1],
+  "pacote":{"peso":0.3,"largura":20,"altura":4,"comprimento":30}},
+ {"id":"camiseta-branca","nome":"Camiseta Branca Montvern","cat":"Camisetas","preco":149.99,"tamanhos":["P","M","G"],"tecido":"100% algodão",
+  "desc":"Camiseta branca essencial com a assinatura Montvern bordada no peito.","fotos":4,"capa":[3,2],
+  "pacote":{"peso":0.3,"largura":20,"altura":4,"comprimento":30}}
+]
