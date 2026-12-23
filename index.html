@@ -47,7 +47,7 @@ header{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid 
 .mob a{padding:14px 0;text-transform:uppercase;letter-spacing:.1em;font-size:14px;border-bottom:1px solid var(--line)}
 
 /* Capa */
-.hero{position:relative;height:calc(100svh - 69px);min-height:520px;max-height:900px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:#000}
+.hero{position:relative;height:calc(100svh - 69px);min-height:520px;max-height:900px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:minmax(0,1fr);overflow:hidden;background:#000}
 .hero img{width:100%;height:100%;object-fit:cover}
 .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 45%,#0009)}
 .hero .copy{position:absolute;z-index:1;left:0;right:0;bottom:clamp(28px,6vw,72px);text-align:center;color:#fff}
