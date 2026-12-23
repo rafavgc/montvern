@@ -145,10 +145,10 @@ details p,details ul{color:#444;margin:12px 0 0}
 .x{background:none;border:0;width:44px;height:44px;font-size:26px;line-height:1}
 .body{flex:1;overflow:auto;padding:20px}
 .foot{padding:20px;border-top:1px solid var(--line);display:grid;gap:12px}
-.line{display:grid;grid-template-columns:80px minmax(0,1fr);gap:14px;padding-bottom:16px;margin-bottom:16px;border-bottom:1px solid var(--line)}
-.line img{aspect-ratio:2/3;object-fit:cover}
-.line h3{font-size:13px}
-.line p{margin:4px 0;font-size:14px;color:var(--mute)}
+.cline{display:grid;grid-template-columns:80px minmax(0,1fr);gap:14px;padding-bottom:16px;margin-bottom:16px;border-bottom:1px solid var(--line)}
+.cline img{aspect-ratio:2/3;object-fit:cover}
+.cline h3{font-size:13px}
+.cline p{margin:4px 0;font-size:14px;color:var(--mute)}
 .qty{display:flex;align-items:center;gap:6px;margin-top:6px}
 .qty button{width:36px;height:36px;border:1px solid var(--line);background:#fff}
 .qty .rm{width:auto;border:0;text-decoration:underline;font-size:13px;margin-left:auto;color:var(--mute)}
@@ -380,6 +380,7 @@ const views = {
      <div class="row tot"><span>Total</span><span id="sTot"></span></div>
      <button type="button" class="btn" id="pagar" style="width:100%">Ir para o pagamento</button>
      <p id="payMsg" class="hint" role="status"></p>
+     <button type="button" class="btn line" id="pagarWa" style="width:100%;display:none">Finalizar pelo WhatsApp</button>
      <p class="hint">Pagamento seguro pelo Mercado Pago: Pix, cartão de crédito ou boleto.</p>
     </aside>
    </div>
@@ -423,7 +424,7 @@ function drawCart(){
  const n = cart.reduce((s,l) => s + l.q, 0);
  $("count").textContent = n || "";
  if (!cart.length){ $("cartBody").innerHTML = `<p class="empty">Seu carrinho está vazio.</p>`; $("cartFoot").innerHTML = `<a class="btn" href="#loja">Ver produtos</a>`; return; }
- $("cartBody").innerHTML = cart.map((l,i) => { const p = byId(l.id); return `<div class="line"><img src="${foto(p,p.capa[0])}" alt=""><div>
+ $("cartBody").innerHTML = cart.map((l,i) => { const p = byId(l.id); return `<div class="cline"><img src="${foto(p,p.capa[0])}" alt=""><div>
   <h3>${esc(p.nome)}</h3><p>Tamanho ${esc(l.s)}</p><p>${preco(p)}</p>
   <div class="qty"><button type="button" data-q="${i}" data-d="-1" aria-label="Diminuir">−</button><span>${l.q}</span><button type="button" data-q="${i}" data-d="1" aria-label="Aumentar">+</button><button type="button" class="rm" data-rm="${i}">Remover</button></div></div></div>`; }).join("");
  const pend = cart.some(l => byId(l.id).preco == null);
@@ -515,6 +516,7 @@ async function pagar(){
   itens:itensApi(), frete:fr })})).json(); } catch(e) {}
  if (d.url){ location.href = d.url; return; }
  $("pagar").disabled = false; msg(d.erro || "Não foi possível abrir o pagamento. Tente de novo ou compre pelo WhatsApp.");
+ $("pagarWa").style.display = "";
 }
 
 /* Gavetas */
@@ -539,6 +541,7 @@ document.addEventListener("click", e => {
  if (t.closest("#checkout")) checkout();
  if (t.closest("#calcFrete")) calcFrete();
  if (t.closest("#pagar")) pagar();
+ if (t.closest("#pagarWa")) checkout();
 });
 $("bCart").onclick = () => open("cart");
 $("bAcc").onclick = () => open("acc");

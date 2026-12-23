@@ -14,6 +14,8 @@
 import { DurableObject } from "cloudflare:workers";
 
 const MP_URL = "https://api.mercadopago.com";
+// Tira espaços e quebras de linha que vêm junto ao colar a chave.
+const tok = (v) => String(v || "").trim();
 const ME_URL = "https://melhorenvio.com.br";
 
 export class Pedidos extends DurableObject {
@@ -77,7 +79,7 @@ async function cotarFrete(env, cep, linhas) {
     headers: {
       Accept: "application/json",
       "Content-Type": "application/json",
-      Authorization: "Bearer " + env.ME_TOKEN,
+      Authorization: "Bearer " + tok(env.ME_TOKEN),
       "User-Agent": `Montvern (${env.ME_EMAIL || "loja"})`,
     },
     body: JSON.stringify({
@@ -151,7 +153,7 @@ async function apiCheckout(req, env) {
 
   const r = await fetch((env.MP_URL || MP_URL) + "/checkout/preferences", {
     method: "POST",
-    headers: { "Content-Type": "application/json", Authorization: "Bearer " + env.MP_ACCESS_TOKEN, "X-Idempotency-Key": codigo },
+    headers: { "Content-Type": "application/json", Authorization: "Bearer " + tok(env.MP_ACCESS_TOKEN), "X-Idempotency-Key": codigo },
     body: JSON.stringify({
       items: linhas.map(({ p, s, q }) => ({
         id: p.id, title: `${p.nome} - Tam. ${s}`, description: p.desc, category_id: "fashion",
@@ -178,7 +180,13 @@ async function apiCheckout(req, env) {
     }),
   });
   const pref = await r.json().catch(() => ({}));
-  if (!r.ok || !pref.init_point) return json({ erro: "Não foi possível iniciar o pagamento. Tente de novo." }, 502);
+  if (!r.ok || !pref.init_point) {
+    console.error("Mercado Pago recusou a preferência", r.status, JSON.stringify(pref));
+    const motivo = r.status === 401 || r.status === 403
+      ? "chave do Mercado Pago inválida ou sem permissão"
+      : String(pref.message || pref.error || "erro " + r.status).slice(0, 160);
+    return json({ erro: `Não foi possível iniciar o pagamento (Mercado Pago ${r.status}: ${motivo}).`, whatsapp: true }, 502);
+  }
   await loja(env).salvar({ ...pedido, mp_preferencia: pref.id });
   return json({ url: pref.init_point, codigo });
 }
@@ -195,7 +203,7 @@ async function apiWebhook(req, env) {
   const id = b.data?.id || u.searchParams.get("data.id") || u.searchParams.get("id");
   if (tipo === "payment" && id && env.MP_ACCESS_TOKEN) {
     // Confirma direto no Mercado Pago: nunca confia só no aviso recebido.
-    const r = await fetch(`${env.MP_URL || MP_URL}/v1/payments/${encodeURIComponent(id)}`, { headers: { Authorization: "Bearer " + env.MP_ACCESS_TOKEN } });
+    const r = await fetch(`${env.MP_URL || MP_URL}/v1/payments/${encodeURIComponent(id)}`, { headers: { Authorization: "Bearer " + tok(env.MP_ACCESS_TOKEN) } });
     if (r.ok) {
       const pg = await r.json();
       if (pg.external_reference) {
