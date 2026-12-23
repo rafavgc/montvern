@@ -95,6 +95,8 @@ async function cotarFrete(env, cep, linhas) {
   if (!r.ok) throw new Error("Não foi possível calcular o frete agora.");
   const lista = await r.json();
   return (Array.isArray(lista) ? lista : [])
+    // Só Correios (PAC, SEDEX, Mini Envios): tudo pode ser postado em qualquer agência.
+    .filter((o) => /correios/i.test(o.company?.name || ""))
     .filter((o) => !o.error && (o.custom_price || o.price))
     .map((o) => {
       const f = o.custom_delivery_range || o.delivery_range || {};
@@ -141,7 +143,9 @@ async function apiCheckout(req, env) {
   } catch (err) { return json({ erro: err.message }, 422); }
   if (!frete) return json({ erro: "Escolha uma opção de frete." }, 400);
 
-  const origem = new URL(req.url).origin;
+  // Sempre https: o Mercado Pago recusa voltar para endereços http.
+  const u0 = new URL(req.url);
+  const origem = /^(localhost|127\.)/.test(u0.hostname) ? u0.origin : "https://" + u0.host;
   const codigo = "MV" + Date.now().toString(36).toUpperCase() + Math.random().toString(36).slice(2, 4).toUpperCase();
   const subtotal = linhas.reduce((s, l) => s + l.p.preco * l.q, 0);
   const [nome, ...resto] = cli.nome.split(/\s+/);
@@ -151,10 +155,7 @@ async function apiCheckout(req, env) {
     frete, subtotal: Math.round(subtotal * 100) / 100, total: Math.round((subtotal + frete.preco) * 100) / 100,
   };
 
-  const r = await fetch((env.MP_URL || MP_URL) + "/checkout/preferences", {
-    method: "POST",
-    headers: { "Content-Type": "application/json", Authorization: "Bearer " + tok(env.MP_ACCESS_TOKEN), "X-Idempotency-Key": codigo },
-    body: JSON.stringify({
+  const prefBody = {
       items: linhas.map(({ p, s, q }) => ({
         id: p.id, title: `${p.nome} - Tam. ${s}`, description: p.desc, category_id: "fashion",
         picture_url: `${origem}/${p.id}-${String(p.capa[0]).padStart(2, "0")}.jpg`,
@@ -177,9 +178,21 @@ async function apiCheckout(req, env) {
       },
       auto_return: "approved",
       metadata: { pedido: codigo },
-    }),
+  };
+  const criar = (corpo, chave) => fetch((env.MP_URL || MP_URL) + "/checkout/preferences", {
+    method: "POST",
+    headers: { "Content-Type": "application/json", Authorization: "Bearer " + tok(env.MP_ACCESS_TOKEN), "X-Idempotency-Key": chave },
+    body: JSON.stringify(corpo),
   });
-  const pref = await r.json().catch(() => ({}));
+  let r = await criar(prefBody, codigo);
+  let pref = await r.json().catch(() => ({}));
+  if (r.status === 400 && /auto_return|back_url/i.test(JSON.stringify(pref))) {
+    // Se o Mercado Pago implicar com a volta automática, cria sem ela:
+    // o cliente volta para a loja pelo botão "Voltar à loja".
+    const { auto_return, ...semAuto } = prefBody;
+    r = await criar(semAuto, codigo + "-2");
+    pref = await r.json().catch(() => ({}));
+  }
   if (!r.ok || !pref.init_point) {
     console.error("Mercado Pago recusou a preferência", r.status, JSON.stringify(pref));
     const motivo = r.status === 401 || r.status === 403
@@ -261,7 +274,13 @@ button{min-height:44px;padding:0 16px;background:#111;color:#fff;border:0;font-s
 
 export default {
   async fetch(req, env) {
-    const { pathname } = new URL(req.url);
+    const url = new URL(req.url);
+    const { pathname } = url;
+    // Manda quem entrou por http:// para https:// (endereço seguro).
+    if (url.protocol === "http:" && !/^(localhost|127\.)/.test(url.hostname)) {
+      url.protocol = "https:";
+      return Response.redirect(url.toString(), 301);
+    }
     try {
       if (pathname === "/api/frete" && req.method === "POST") return await apiFrete(req, env);
       if (pathname === "/api/checkout" && req.method === "POST") return await apiCheckout(req, env);
